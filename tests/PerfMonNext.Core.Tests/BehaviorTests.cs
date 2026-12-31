@@ -262,7 +262,7 @@ public sealed class PersistenceTests
     public void Credential_file_roundtrips_through_a_test_protector()
     {
         var vault = new MemoryCredentialVault();
-        vault.Set("n2", @"CONTOSO\jaromir", "s3cret");
+        vault.Set("n2", @"CONTOSO\jaromir", "s3cret", remember: true);
         var copy = new MemoryCredentialVault();
         copy.ImportProtected(vault.ExportProtected(new ReverseProtector()), new ReverseProtector());
         Assert.True(copy.TryGet("n2", out var user, out var password));

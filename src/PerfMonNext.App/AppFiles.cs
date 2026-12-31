@@ -32,14 +32,30 @@ public static class AppFiles
 
     public static void TryImportCredentials(ICredentialVault vault, ISecretProtector protector)
     {
+        bool rewrite;
         try
         {
-            if (File.Exists(CredentialsPath))
-                vault.ImportProtected(File.ReadAllText(CredentialsPath), protector);
+            if (!File.Exists(CredentialsPath))
+                return;
+            rewrite = vault.ImportProtected(File.ReadAllText(CredentialsPath), protector);
         }
         catch
         {
             // A corrupt credential file should not block the app. The user can enter passwords again.
+            return;
+        }
+
+        // Rewrite older files in the current format, and drop entries marked as not remembered.
+        if (rewrite)
+        {
+            try
+            {
+                SaveCredentials(vault, protector);
+            }
+            catch
+            {
+                // Read-only profile: keep going with what was loaded.
+            }
         }
     }
 

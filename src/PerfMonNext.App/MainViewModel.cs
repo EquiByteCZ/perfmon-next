@@ -737,7 +737,7 @@ public partial class MainViewModel : ObservableObject
             };
             _workspace.Machines.Add(target);
             if (UseAlternateCredential && !string.IsNullOrWhiteSpace(NewUserName))
-                _vault.Set(target.Id, NewUserName.Trim(), password);
+                _vault.Set(target.Id, NewUserName.Trim(), password, RememberCredential);
             added.Add(target);
         }
 

@@ -83,7 +83,7 @@ Requirements for cluster discovery: an account with local administrator rights o
 
 **Test** reads `Memory\Available MBytes` and shows online, access denied, or offline on that row.
 
-The app reads as the signed-in user unless you tick **Different credentials**. The password is kept in memory for the session. **Remember on this PC** stores it with DPAPI under `%AppData%\PerfMonNext\credentials.json`. Workspace JSON never contains a password; if one is present it is ignored.
+The app reads as the signed-in user unless you tick **Different credentials**. The password is kept in memory for the session. **Remember on this PC** stores it with DPAPI under `%AppData%\PerfMonNext\credentials.json`. Only passwords of machines added with **Remember on this PC** are ever written there; other passwords stay in memory for the session. See the [privacy policy](PRIVACY.md). Workspace JSON never contains a password; if one is present it is ignored.
 
 If Windows already has a session to that host as someone else, the connect fails with a message that includes `net use \\host /delete`.
 

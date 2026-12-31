@@ -17,6 +17,9 @@
           <LineBreak/>
           <Hyperlink NavigateUri="https://github.com/EquiByteCZ/perfmon-next" RequestNavigate="Link_RequestNavigate" Foreground="{StaticResource App.Accent}">github.com/EquiByteCZ/perfmon-next</Hyperlink>
         </TextBlock>
+        <TextBlock Margin="0,6,0,0" TextWrapping="Wrap">
+          <Hyperlink NavigateUri="https://github.com/EquiByteCZ/perfmon-next/blob/main/PRIVACY.md" RequestNavigate="Link_RequestNavigate" Foreground="{StaticResource App.Accent}">Privacy policy</Hyperlink>
+        </TextBlock>
         <Separator Margin="0,14,0,10" Background="{StaticResource App.Border}"/>
         <DockPanel>
         <Image DockPanel.Dock="Left" Source="/Assets/equibyte-mark.png" Width="28" Height="28" VerticalAlignment="Top" Margin="0,1,10,0"
