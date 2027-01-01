@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "mellanox-winof2-troubleshooting",
   "name": "Mellanox / NVIDIA WinOF-2 troubleshooting",
-  "description": "Counter sets installed by the NVIDIA/Mellanox WinOF-2 driver: port traffic, PFC/pause frames per priority, errors and discards, receive/transmit ring problems, RDMA transport errors and DCQCN congestion control (ECN/CNP). Every counter is skipped on nodes without the WinOF-2 driver. Counter set and counter names follow the driver manifest and the NVIDIA WinOF-2 user manual, Adapter Cards Counters: https://docs.nvidia.com/networking/display/nvidiawinof2documentationv26150000/Adapter-Cards-Counters",
+  "description": "Counter sets installed by the NVIDIA/Mellanox WinOF-2 driver: port traffic, PFC/pause frames per priority, errors and discards, receive/transmit ring problems, RDMA transport errors, per-VF traffic and discards (VF Port Traffic / VF Diagnostics, present on hosts with VFs configured) and DCQCN congestion control (ECN/CNP). Every counter is skipped on nodes without the WinOF-2 driver. Counter set and counter names follow the driver manifest and the NVIDIA WinOF-2 user manual, Adapter Cards Counters: https://docs.nvidia.com/networking/display/nvidiawinof2documentationv26150000/Adapter-Cards-Counters",
   "category": "Network adapters",
   "charts": [
     {
@@ -426,6 +426,116 @@
         {
           "object": "Mellanox WinOF-2 Diagnostics Ext 1",
           "counter": "RoCE Slow Restart CNPs",
+          "instance": "*",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 VF port traffic (per virtual function)",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 VF Port Traffic",
+          "counter": "Bytes Received/Sec",
+          "instance": "*",
+          "optional": true,
+          "unit": "B/s"
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Port Traffic",
+          "counter": "Bytes Sent/Sec",
+          "instance": "*",
+          "optional": true,
+          "unit": "B/s"
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Port Traffic",
+          "counter": "Rdma Bytes Received Unicast/Sec",
+          "instance": "*",
+          "optional": true,
+          "unit": "B/s"
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Port Traffic",
+          "counter": "Rdma Bytes Sent Unicast/Sec",
+          "instance": "*",
+          "optional": true,
+          "unit": "B/s"
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 VF discards and errors (per virtual function)",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 VF Port Traffic",
+          "counter": "Packets Received Discarded",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Port Traffic",
+          "counter": "Packets Outbound Discarded",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Port Traffic",
+          "counter": "Packets Received Errors",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Port Traffic",
+          "counter": "Packets Outbound Errors",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Port Traffic",
+          "counter": "Mac Anti-Spoofing Packets Discarded",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Port Traffic",
+          "counter": "Vlan Anti-Spoofing Packets Discarded",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Port Traffic",
+          "counter": "RoCE Restrict Packets Discarded",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Diagnostics",
+          "counter": "Packets Received dropped due to lack of receive WQEs",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Diagnostics",
+          "counter": "Packets Received dropped due to VPort Down",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Diagnostics",
+          "counter": "Packets Transmitted dropped due to VPort Down",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Diagnostics",
+          "counter": "CQ Overrun",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 VF Diagnostics",
+          "counter": "Requester Retry Exceeded Errors",
           "instance": "*",
           "optional": true
         }
