@@ -61,7 +61,7 @@ public sealed class WorkspaceTests
     [Fact]
     public void Roundtrip_keeps_machines_counters_and_overrides()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         workspace.Name = "Cluster CPU";
         workspace.ChartGrouping = ChartGrouping.ByMachine;
         workspace.Machines.Add(new MachineTarget
@@ -88,7 +88,7 @@ public sealed class WorkspaceTests
         Assert.True(legacy.ChartsEnabled);
         Assert.Null(legacy.ShowCharts);
 
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         workspace.ChartsEnabled = false;
         var json = WorkspaceStore.Serialize(workspace);
         Assert.Contains("\"showCharts\": false", json, StringComparison.Ordinal);
@@ -129,7 +129,7 @@ public sealed class WorkspaceTests
     [Fact]
     public void Star_selection_expands_to_every_machine_and_a_specific_one_does_not()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         workspace.Machines.Add(new MachineTarget { Id = "n2", Host = "node02", DisplayName = "node02" });
         workspace.Counters.Clear();
         workspace.Counters.Add(WorkspaceFactory.Selection("*", "Processor", "% Processor Time", "_Total"));
@@ -144,7 +144,7 @@ public sealed class WorkspaceTests
     [Fact]
     public void Add_path_creates_a_machine_and_checking_star_clears_specific_instances()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         workspace.Counters.Clear();
         var added = WorkspaceEditor.AddCounterPath(workspace, @"\\node02\LogicalDisk(C:)\% Free Space", "*");
         Assert.Equal("node02", workspace.Machines.Single(m => m.Id == added.MachineId).Host);
@@ -208,7 +208,7 @@ public sealed class SeriesTests
     [Fact]
     public void Store_skips_warmup_gaps_a_down_machine_and_prunes()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         workspace.Counters.Clear();
         workspace.Counters.Add(WorkspaceFactory.Selection("*", "Processor", "% Processor Time", "_Total"));
         var store = new SeriesStore();
@@ -234,7 +234,7 @@ public sealed class SeriesTests
     [Fact]
     public void Scale_override_keeps_table_stats_in_real_units_and_scales_only_the_chart()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         workspace.Counters.Clear();
         workspace.Counters.Add(WorkspaceFactory.Selection("local", "Memory", "Available MBytes", ""));
         var store = new SeriesStore();

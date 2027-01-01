@@ -10,7 +10,9 @@ PerfMon Next is an open-source Windows desktop app for watching performance coun
 
 ## Features
 
-- Live charts grouped by counter, by machine, or combined, plus a series table (last, min, max, average, scale)
+- **Templates** for Azure Local and network troubleshooting, downloaded from this repository's [`templates/`](templates) folder: storage (Watch-FleetCluster style) with cluster totals, physical disks, RDMA / network, Hyper-V / CPU, and Mellanox / NVIDIA WinOF-2. See [docs/templates.md](docs/templates.md)
+- Starts empty: no machines and no counters are added until you add them
+- Live charts grouped by counter, by machine, by template, or combined, plus a series table (last, min, max, average, scale)
 - **Table only** mode that turns the charts off and keeps the series report updating, handy with many series
 - Grafana-style charts: a crosshair with a hover card showing the time and every series' real value (K/M/G with units), a Y axis that starts at 0, compact K/M/G ticks, and a legend with last and max
 - Compact chart legend (up to 6 entries plus "+N more") that you can switch off, a readable time axis, and **Reset** to put every chart back to the default view
@@ -56,7 +58,7 @@ The released ZIP is self-contained. You do not need to install the .NET 8 deskto
 ## Quick start
 
 1. Download and unzip the release, then start `PerfMonNext.exe`.
-2. A default **Local overview** workspace is already set up with this computer (`.`) and three counters: `Processor\% Processor Time` (`_Total`), `Memory\Available MBytes`, and `System\Processor Queue Length`.
+2. The workspace starts empty. Click **Add** to add this computer (`.`), a server, or a cluster. Then open **Templates** and apply a template, or tick counters in the picker on the left.
 3. Press **Start** (or **F5**). The first sample of a rate counter is discarded, so values typically appear on the second interval (about one more second at the default 1 s interval).
 4. Point at a chart to see the time and the value of every series under the crosshair. Use **Follow** to keep the time axis on the latest samples; turn it off to pan (drag) and zoom (mouse wheel). **Reset** returns every chart to the default view. **Fit scales** helps when one chart mixes big and small series (see the [user guide](docs/user-guide.md#fit-scales-and-reset)). CSV export always stores raw values.
 5. Add more counters from the picker on the left, or paste a path such as `\Processor(_Total)\% Processor Time` and click **Add path**.
@@ -67,6 +69,20 @@ See the [user guide](docs/user-guide.md) for a walkthrough with screenshots.
 ![Main window with a live chart](docs/screenshots/main-window-live-chart.png)
 
 See the [user guide](docs/user-guide.md) for a walkthrough with screenshots.
+
+## Templates
+
+**Templates** in the top bar lists monitoring templates. They are downloaded from [`templates/`](templates) on the `main` branch of this repository, cached in `%LocalAppData%\PerfMonNext\templates`, and the copies built into the app are used when GitHub cannot be reached. Applying a template adds its counters to all machines, to all nodes of a cluster, or to one machine. Counters a machine does not have are skipped, and a summary says how many. Storage templates draw a **cluster total** next to the per-node series: a sum for IOPS and throughput, an average for CPU and queue length, and an average weighted by the IO rate for latency.
+
+| Template | What it shows |
+| --- | --- |
+| Azure Local – Storage (Watch-FleetCluster style) | `Cluster CSVFS` IOPS, throughput, latency and queue length, cluster totals and per node |
+| Azure Local – Physical disks | `PhysicalDisk` latency, IOPS, queue length and throughput per disk; Storage Spaces Direct cache (`Cluster Storage Hybrid Disks`) |
+| Azure Local – RDMA / network troubleshooting | `RDMA Activity`, `SMB Direct Connection`, `SMB Client Shares` latency, `Network Adapter` discards and errors (vendor-neutral) |
+| Azure Local – Hyper-V / CPU | `Hyper-V Hypervisor Logical Processor` run time, `Hyper-V Virtual Storage Device` latency and IOPS |
+| Mellanox / NVIDIA WinOF-2 troubleshooting | WinOF-2 port traffic, PFC / pause frames per priority, errors and discards, ring problems, RDMA transport errors, DCQCN congestion control ([NVIDIA manual](https://docs.nvidia.com/networking/display/nvidiawinof2documentationv26150000/Adapter-Cards-Counters)) |
+
+The template format and how to contribute a template by pull request are described in [docs/templates.md](docs/templates.md).
 
 ## Adding remote machines
 

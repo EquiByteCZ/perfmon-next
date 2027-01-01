@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 1,
+  "id": "mellanox-winof2-troubleshooting",
+  "name": "Mellanox / NVIDIA WinOF-2 troubleshooting",
+  "description": "Counter sets installed by the NVIDIA/Mellanox WinOF-2 driver: port traffic, PFC/pause frames per priority, errors and discards, receive/transmit ring problems, RDMA transport errors and DCQCN congestion control (ECN/CNP). Every counter is skipped on nodes without the WinOF-2 driver. Counter set and counter names follow the driver manifest and the NVIDIA WinOF-2 user manual, Adapter Cards Counters: https://docs.nvidia.com/networking/display/nvidiawinof2documentationv26150000/Adapter-Cards-Counters",
+  "category": "Network adapters",
+  "charts": [
+    {
+      "title": "WinOF-2 port traffic",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 Port Traffic",
+          "counter": "KBytes Received/Sec",
+          "instance": "*",
+          "optional": true,
+          "unit": "KB/s"
+        },
+        {
+          "object": "Mellanox WinOF-2 Port Traffic",
+          "counter": "KBytes Sent/Sec",
+          "instance": "*",
+          "optional": true,
+          "unit": "KB/s"
+        },
+        {
+          "object": "Mellanox WinOF-2 Port Traffic",
+          "counter": "Packets Received/Sec",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Port Traffic",
+          "counter": "Packets Sent/Sec",
+          "instance": "*",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 traffic per priority",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 Port QoS",
+          "counter": "KBytes Received/Sec",
+          "instance": "*",
+          "optional": true,
+          "unit": "KB/s"
+        },
+        {
+          "object": "Mellanox WinOF-2 Port QoS",
+          "counter": "KBytes Sent/Sec",
+          "instance": "*",
+          "optional": true,
+          "unit": "KB/s"
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 PFC / pause frames per priority",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 Port QoS",
+          "counter": "Rcv Pause Frames",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Port QoS",
+          "counter": "Sent Pause Frames",
+          "instance": "*",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 PFC / pause duration per priority",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 Port QoS",
+          "counter": "Rcv Pause Duration",
+          "instance": "*",
+          "optional": true,
+          "unit": "µs"
+        },
+        {
+          "object": "Mellanox WinOF-2 Port QoS",
+          "counter": "Sent Pause Duration",
+          "instance": "*",
+          "optional": true,
+          "unit": "µs"
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 port errors and discards",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 Port Traffic",
+          "counter": "Packets Received Discarded - No Receive WQEs",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Port Traffic",
+          "counter": "Packets Outbound Discarded",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Port Traffic",
+          "counter": "Packets Received Errors",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Port Traffic",
+          "counter": "Packets Outbound Errors",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Port Traffic",
+          "counter": "Packets Received Bad CRC Error",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Port Traffic",
+          "counter": "Packets Received Symbol Error",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Port Traffic",
+          "counter": "Packets Received Frame Length Error",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Port QoS",
+          "counter": "packets received discarded",
+          "instance": "*",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 physical link errors",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 Port Diagnostics",
+          "counter": "RX PCS Symbol Error phy/Sec",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Port Diagnostics",
+          "counter": "RX Error Lane0 phy/Sec",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Port Diagnostics",
+          "counter": "RX Error Lane1 phy/Sec",
+          "instance": "*",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 receive and transmit ring",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 Receive Datapath Counters",
+          "counter": "Drops due to completion queue errors",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Transmit Datapath Counters",
+          "counter": "Drops due to completion queue errors",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Transmit Datapath Counters",
+          "counter": "Transmit ring is full",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Receive Datapath Counters",
+          "counter": "Consumed max receives",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Receive Datapath Counters",
+          "counter": "Packets in low resource mode",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Packets Received WQE too small",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Queued Send Packets",
+          "instance": "*",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 stalls and link changes",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Link State Change Down Events",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Minor Stall Watermark Reached",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Critical Stall Watermark Reached",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Head of Queue timeout Packet discarded",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Stalled State Packet discarded",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Transmission Engine Hang Events",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Watch Dog Expired/Sec",
+          "instance": "*",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 RDMA transport errors",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Requester Timeout Received",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Requester Out of Order Sequence NAK",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Requester RNR NAK",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Responder RNR NAK",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Requester Retry Exceeded Errors",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Requester QP Transport Retries Exceeded Errors",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "RDMA Activity",
+          "counter": "RDMA Failed Connection Attempts",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "RDMA Activity",
+          "counter": "RDMA Connection Errors",
+          "instance": "*",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 completion queue errors",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "CQ Overflow",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics Ext 1",
+          "counter": "CQ Overrun",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Requester CQEs with Error",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Responder CQEs with Error",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Async EQ Overrun",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics",
+          "counter": "Completion EQ Overrun",
+          "instance": "*",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 congestion control (ECN / CNP)",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 Congestion Control",
+          "counter": "Notification Point - RoCEv2 ECN Marked Packets",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Congestion Control",
+          "counter": "Notification Point - CNPs Sent Successfully",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Congestion Control",
+          "counter": "Reaction Point - Successfully Handled CNP Packets",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Congestion Control",
+          "counter": "Reaction Point - Ignored CNP Packets",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Congestion Control",
+          "counter": "Reaction Point - Current Number of Flows",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Receive Datapath Counters",
+          "counter": "Ecn Marked Packets(Ipv4)",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Receive Datapath Counters",
+          "counter": "Ecn Marked Packets(Ipv6)",
+          "instance": "*",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "WinOF-2 RoCE retransmission",
+      "counters": [
+        {
+          "object": "Mellanox WinOF-2 Diagnostics Ext 1",
+          "counter": "RoCE Adaptive Retransmission",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics Ext 1",
+          "counter": "RoCE adaptive retransmission timeouts",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics Ext 1",
+          "counter": "RoCE Slow Restart",
+          "instance": "*",
+          "optional": true
+        },
+        {
+          "object": "Mellanox WinOF-2 Diagnostics Ext 1",
+          "counter": "RoCE Slow Restart CNPs",
+          "instance": "*",
+          "optional": true
+        }
+      ]
+    }
+  ]
+}

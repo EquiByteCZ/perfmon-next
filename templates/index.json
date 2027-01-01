@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "azure-local-storage",
+      "file": "azure-local-storage.json",
+      "name": "Azure Local – Storage (Watch-FleetCluster style)",
+      "category": "Azure Local"
+    },
+    {
+      "id": "azure-local-physical-disks",
+      "file": "azure-local-physical-disks.json",
+      "name": "Azure Local – Physical disks",
+      "category": "Azure Local"
+    },
+    {
+      "id": "azure-local-rdma-network",
+      "file": "azure-local-rdma-network.json",
+      "name": "Azure Local – RDMA / network troubleshooting",
+      "category": "Azure Local"
+    },
+    {
+      "id": "azure-local-hyperv-cpu",
+      "file": "azure-local-hyperv-cpu.json",
+      "name": "Azure Local – Hyper-V / CPU",
+      "category": "Azure Local"
+    },
+    {
+      "id": "mellanox-winof2-troubleshooting",
+      "file": "mellanox-winof2-troubleshooting.json",
+      "name": "Mellanox / NVIDIA WinOF-2 troubleshooting",
+      "category": "Network adapters"
+    }
+  ]
+}

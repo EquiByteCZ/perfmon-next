@@ -6,4 +6,7 @@
     <Description>Workspace, sampling, and import/export logic for PerfMon Next.</Description>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\templates\*.json" LogicalName="PerfMonNext.Core.Templates.%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

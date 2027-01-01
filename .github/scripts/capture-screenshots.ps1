@@ -141,7 +141,21 @@ try {
     }
 } catch { Write-Log "Display resize failed: $_" }
 
-$proc = Start-Process -FilePath $ExePath -PassThru -WorkingDirectory (Split-Path $ExePath)
+# Since 0.4.0 the app starts empty, so open a workspace with this computer and the former default counters.
+$shotWorkspace = Join-Path $OutputDir "screenshot.workspace.json"
+@'
+{
+  "version": 1,
+  "name": "Local overview",
+  "machines": [ { "id": "local", "host": ".", "displayName": "Local" } ],
+  "counters": [
+    { "id": "cpu", "machineId": "*", "category": "Processor", "counter": "% Processor Time", "instance": "_Total" },
+    { "id": "mem", "machineId": "*", "category": "Memory", "counter": "Available MBytes", "instance": "" },
+    { "id": "queue", "machineId": "*", "category": "System", "counter": "Processor Queue Length", "instance": "" }
+  ]
+}
+'@ | Set-Content -Path $shotWorkspace -Encoding UTF8
+$proc = Start-Process -FilePath $ExePath -ArgumentList ('"' + $shotWorkspace + '"') -PassThru -WorkingDirectory (Split-Path $ExePath)
 try {
     $hwnd = Wait-AppWindow -Proc $proc -TimeoutSec 90
     Write-Log "Window handle $hwnd"
@@ -151,7 +165,7 @@ try {
     [NativeShot]::SetForegroundWindow($hwnd) | Out-Null
     Start-Sleep -Milliseconds 400
 
-    # Default workspace already has Processor / Memory / Queue on this computer.
+    # The screenshot workspace has Processor / Memory / Queue on this computer.
     [System.Windows.Forms.SendKeys]::SendWait("{F5}")
     Write-Log "Sent F5 to start sampling"
     Start-Sleep -Seconds 15

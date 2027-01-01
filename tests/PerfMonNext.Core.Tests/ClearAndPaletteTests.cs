@@ -8,7 +8,7 @@ public sealed class ClearCountersTests
     [Fact]
     public void Clear_removes_every_counter_and_override_but_keeps_machines()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         workspace.Machines.Add(new MachineTarget { Id = "n2", Host = "node02", DisplayName = "node02" });
         workspace.Counters.Add(WorkspaceFactory.Selection("*", "Processor", "% Processor Time", "_Total"));
         workspace.Visibility["k"] = false;
@@ -30,7 +30,7 @@ public sealed class ClearCountersTests
     [Fact]
     public void Clear_on_empty_workspace_removes_nothing()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         workspace.Counters.Clear();
         Assert.Equal(0, WorkspaceEditor.ClearCounters(workspace));
     }

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "azure-local-hyperv-cpu",
+  "name": "Azure Local – Hyper-V / CPU",
+  "description": "Real processor load under the hypervisor (Hyper-V Hypervisor Logical Processor) per node with the cluster average, and latency and IOPS of every virtual disk (Hyper-V Virtual Storage Device).",
+  "category": "Azure Local",
+  "charts": [
+    {
+      "title": "Hypervisor logical processor run time",
+      "counters": [
+        { "object": "Hyper-V Hypervisor Logical Processor", "counter": "% Total Run Time", "instance": "_Total", "unit": "%", "aggregate": "average" },
+        { "object": "Hyper-V Hypervisor Logical Processor", "counter": "% Guest Run Time", "instance": "_Total", "unit": "%", "aggregate": "average" },
+        { "object": "Hyper-V Hypervisor Logical Processor", "counter": "% Hypervisor Run Time", "instance": "_Total", "unit": "%", "aggregate": "average" }
+      ]
+    },
+    {
+      "title": "Hypervisor logical processor run time per processor",
+      "counters": [
+        { "object": "Hyper-V Hypervisor Logical Processor", "counter": "% Total Run Time", "instance": "*", "unit": "%" }
+      ]
+    },
+    {
+      "title": "Virtual disk latency",
+      "counters": [
+        { "object": "Hyper-V Virtual Storage Device", "counter": "Latency", "instance": "*" }
+      ]
+    },
+    {
+      "title": "Virtual disk IOPS",
+      "counters": [
+        { "object": "Hyper-V Virtual Storage Device", "counter": "Read Operations/Sec", "instance": "*", "unit": "IOPS" },
+        { "object": "Hyper-V Virtual Storage Device", "counter": "Write Operations/Sec", "instance": "*", "unit": "IOPS" }
+      ]
+    },
+    {
+      "title": "Virtual disk throughput",
+      "counters": [
+        { "object": "Hyper-V Virtual Storage Device", "counter": "Read Bytes/sec", "instance": "*", "unit": "B/s" },
+        { "object": "Hyper-V Virtual Storage Device", "counter": "Write Bytes/sec", "instance": "*", "unit": "B/s" }
+      ]
+    }
+  ]
+}

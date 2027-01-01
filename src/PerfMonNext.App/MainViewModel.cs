@@ -85,10 +85,11 @@ public partial class MainViewModel : ObservableObject
         new("ByCounter", "By counter"),
         new("ByMachine", "By machine"),
         new("Combined", "Combined"),
+        new("ByTemplate", "By template"),
         new("off", "Table only")
     ];
 
-    [ObservableProperty] private string workspaceName = "Local overview";
+    [ObservableProperty] private string workspaceName = "Untitled";
     [ObservableProperty] private string windowTitle = "PerfMon Next";
     [ObservableProperty] private int sampleIntervalMs = 1000;
     [ObservableProperty] private int windowSeconds = 300;
@@ -212,6 +213,7 @@ public partial class MainViewModel : ObservableObject
         {
             "ByMachine" => ChartGrouping.ByMachine,
             "Combined" => ChartGrouping.Combined,
+            "ByTemplate" => ChartGrouping.ByTemplate,
             _ => ChartGrouping.ByCounter
         };
         NotifyChartLayout();
@@ -232,6 +234,7 @@ public partial class MainViewModel : ObservableObject
             {
                 ChartGrouping.ByMachine => "ByMachine",
                 ChartGrouping.Combined => "Combined",
+                ChartGrouping.ByTemplate => "ByTemplate",
                 _ => "ByCounter"
             }
             : "off";
@@ -977,9 +980,83 @@ public partial class MainViewModel : ObservableObject
         RefreshPresentation();
     }
 
+    private static readonly HttpTemplateDownloader TemplateDownloader = new();
+
+    public Task<TemplateLibrary> LoadTemplatesAsync() =>
+        new TemplateLibraryLoader(TemplateDownloader, AppFiles.TemplateCacheDirectory).LoadAsync();
+
+    /// <summary>Targets offered in the template picker: all machines, each cluster, each machine.</summary>
+    public IReadOnlyList<Choice<string>> TemplateTargetChoices()
+    {
+        var choices = new List<Choice<string>>();
+        if (_workspace.Machines.Count == 0)
+            return choices;
+        choices.Add(new Choice<string>(TemplateTargets.AllMachines, "All machines (" + _workspace.Machines.Count + ")"));
+        foreach (var cluster in TemplateTargets.Clusters(_workspace))
+        {
+            var count = _workspace.Machines.Count(m => string.Equals(m.Cluster ?? "", cluster, StringComparison.OrdinalIgnoreCase));
+            choices.Add(new Choice<string>(TemplateTargets.ClusterPrefix + cluster, "Cluster " + cluster + " (" + count + " nodes)"));
+        }
+
+        foreach (var machine in _workspace.Machines)
+            choices.Add(new Choice<string>(machine.Id, "Only " + machine.DisplayName));
+        return choices;
+    }
+
+    public async Task<string> ApplyTemplateAsync(MonitorTemplate template, string target)
+    {
+        var ids = TemplateTargets.Resolve(_workspace, target, SelectedMachine?.Id);
+        if (ids.Count == 0)
+            return "Add a server or a cluster first, then apply a template.";
+
+        var catalogs = new Dictionary<string, CounterCatalog?>(StringComparer.Ordinal);
+        foreach (var id in ids)
+        {
+            var machine = _workspace.Machines.First(m => m.Id == id);
+            try
+            {
+                catalogs[id] = await Task.Run(() => _catalog.Load(machine, CancellationToken.None)).ConfigureAwait(true);
+            }
+            catch
+            {
+                catalogs[id] = null;
+            }
+        }
+
+        var result = TemplateApplier.Apply(_workspace, template, ids, catalogs);
+        if (result.Added > 0 || result.WeightCountersAdded > 0 || result.AlreadyPresent > 0)
+        {
+            _workspace.ChartGrouping = ChartGrouping.ByTemplate;
+            _workspace.ChartsEnabled = true;
+            ChartsVisible = true;
+            Grouping = ChartGrouping.ByTemplate;
+            ChartMode = "ByTemplate";
+            NotifyChartLayout();
+        }
+
+        RebuildCounters();
+        RebuildInstances();
+        RefreshPresentation();
+        var summary = TemplateApplier.Summarize(template, result);
+        Banner = summary;
+        return summary;
+    }
+
+    private string EmptyHint()
+    {
+        if (_workspace.Machines.Count == 0)
+            return "Nothing is monitored yet. Click Add to add a server or a cluster, then open Templates to pick a monitoring template, or tick counters on the left.";
+        if (_workspace.Counters.Count == 0)
+            return "No counters yet. Open Templates to pick a monitoring template, or tick counters on the left, then press Start.";
+        return IsSampling
+            ? "Waiting for a completed sample. Rate counters appear on the second read."
+            : "Press Start to begin sampling.";
+    }
+
     private void RefreshPresentation()
     {
-        _last = _store.Snapshot(_workspace, _workspace.VisibleWindow).ToList();
+        var measured = _store.Snapshot(_workspace, _workspace.VisibleWindow);
+        _last = [.. ClusterAggregates.Build(_workspace, measured), .. measured];
         SyncRows(_last);
         if (!_workspace.ChartsEnabled)
         {
@@ -989,10 +1066,10 @@ public partial class MainViewModel : ObservableObject
         }
         else
         {
-            var frames = ChartFrames.Build(_last, _workspace.ChartGrouping, _workspace.ShowLegend, _workspace.VisibleWindow);
+            var frames = ChartFrames.Build(_last, _workspace.ChartGrouping, _workspace.ShowLegend, _workspace.VisibleWindow, _workspace.TemplateCharts);
             SyncCharts(frames);
             EmptyMessage = frames.Count == 0
-                ? (IsSampling ? "Waiting for a completed sample. Rate counters appear on the second read." : "Tick counters on the left, then press Start.")
+                ? EmptyHint()
                 : "";
         }
         var online = Machines.Count(machine => machine.Status == MachineStatus.Online);
@@ -1398,7 +1475,7 @@ public partial class SeriesRowViewModel : ObservableObject
         Scale = snapshot.Scale;
         ScaleText = ScaleFormat.Format(snapshot.Scale);
         IsScaled = !ScaleFormat.IsIdentity(snapshot.Scale);
-        RowTip = string.IsNullOrWhiteSpace(snapshot.LastError) ? "" : snapshot.LastError;
+        RowTip = snapshot.AggregateNote ?? (string.IsNullOrWhiteSpace(snapshot.LastError) ? "" : snapshot.LastError);
         _suspend = false;
     }
 

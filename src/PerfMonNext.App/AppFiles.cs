@@ -9,6 +9,8 @@ public static class AppFiles
     public static string Root => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PerfMonNext");
     public static string SettingsPath => Path.Combine(Root, "settings.json");
     public static string CredentialsPath => Path.Combine(Root, "credentials.json");
+    /// <summary>Last templates downloaded from GitHub, used when GitHub cannot be reached.</summary>
+    public static string TemplateCacheDirectory => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PerfMonNext", "templates");
 
     public static AppSettings LoadSettings()
     {

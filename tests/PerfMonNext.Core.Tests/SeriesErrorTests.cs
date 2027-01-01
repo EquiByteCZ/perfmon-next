@@ -8,7 +8,7 @@ public sealed class SeriesErrorTests
     [Fact]
     public void Missing_reading_surfaces_the_error_on_the_snapshot()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         var machine = workspace.Machines[0];
         var path = new CounterPath("Hyper-V Hypervisor Logical Processor", "% Total Run Time", "");
         workspace.Counters.Add(new CounterSelection
@@ -38,7 +38,7 @@ public sealed class SeriesErrorTests
     [Fact]
     public void Successful_reading_clears_the_previous_error()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         var machine = workspace.Machines[0];
         var path = new CounterPath("Processor", "% Processor Time", "_Total");
         workspace.Counters.Add(new CounterSelection

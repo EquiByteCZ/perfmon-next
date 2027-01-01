@@ -124,6 +124,12 @@ public sealed class SeriesSnapshot
     public required IReadOnlyList<SamplePoint> Samples { get; init; }
     public required SeriesStats Stats { get; init; }
     public string? LastError { get; init; }
+    /// <summary>Computed cluster total, not a counter read from a machine.</summary>
+    public bool IsAggregate { get; init; }
+    /// <summary>Template chart key of the selection that produced this series, if any.</summary>
+    public string? Chart { get; init; }
+    /// <summary>Explains how a computed series was combined.</summary>
+    public string? AggregateNote { get; init; }
 }
 
 public sealed class SeriesStore
@@ -285,7 +291,8 @@ public sealed class SeriesStore
                 Visible = visible,
                 Samples = samples,
                 Stats = SeriesStats.FromSamples(samples, 1),
-                LastError = tracked.LastError
+                LastError = tracked.LastError,
+                Chart = ChartOf(workspace, tracked.MachineId, selection)
             });
             paletteIndex++;
         }
@@ -300,6 +307,14 @@ public sealed class SeriesStore
             tracked.Ring.EnsureCapacity(capacity);
             tracked.Ring.Append(new SamplePoint(result.Timestamp, null));
         }
+    }
+
+    /// <summary>Template chart of the machine-specific selection, or of the all-machines selection.</summary>
+    public static string? ChartOf(Workspace workspace, string machineId, CounterSelection? matched)
+    {
+        if (matched?.Chart is string own)
+            return own;
+        return null;
     }
 
     public static bool MatchesAny(Workspace workspace, string machineId, CounterPath path) =>

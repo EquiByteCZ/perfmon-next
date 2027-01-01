@@ -103,11 +103,11 @@ public sealed class ClusterDiscoveryTests
     [Fact]
     public void Cluster_label_round_trips_and_is_omitted_for_servers()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         workspace.Machines.Add(new MachineTarget { Host = "node1.contoso.local", DisplayName = "node1", Cluster = "CLUS" });
         var json = WorkspaceStore.Serialize(workspace);
         Assert.Contains("\"cluster\"", json, StringComparison.OrdinalIgnoreCase);
-        var server = WorkspaceFactory.CreateNew();
+        var server = TestWorkspaces.LocalOverview();
         Assert.DoesNotContain("\"cluster\"", WorkspaceStore.Serialize(server), StringComparison.OrdinalIgnoreCase);
     }
 }

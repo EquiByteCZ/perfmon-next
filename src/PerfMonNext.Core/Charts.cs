@@ -68,16 +68,20 @@ public static class ChartFrames
         IReadOnlyList<SeriesSnapshot> series,
         ChartGrouping grouping,
         bool showLegend,
-        TimeSpan? window)
+        TimeSpan? window,
+        IReadOnlyList<TemplateChartDefinition>? templateCharts = null)
     {
         var visible = series.Where(item => item.Visible).ToList();
         if (visible.Count == 0)
             return [];
 
         var groups = visible.GroupBy(item => GroupKey(item, grouping), StringComparer.OrdinalIgnoreCase);
+        var ordered = grouping == ChartGrouping.ByTemplate
+            ? groups.OrderBy(g => TemplateOrder(g, templateCharts)).ThenBy(g => g.Key, StringComparer.OrdinalIgnoreCase).ToList()
+            : groups.OrderBy(g => g.Key, StringComparer.OrdinalIgnoreCase).ToList();
 
         var frames = new List<ChartFrame>();
-        foreach (var group in groups.OrderBy(g => g.Key, StringComparer.OrdinalIgnoreCase))
+        foreach (var group in ordered)
         {
             var candidates = group.ToList();
             var labels = ChartLegend.Labels(candidates, grouping);
@@ -128,12 +132,13 @@ public static class ChartFrames
             {
                 ChartGrouping.Combined => "all",
                 ChartGrouping.ByMachine => "machine",
+                ChartGrouping.ByTemplate => "template",
                 _ => "counter"
             };
             frames.Add(new ChartFrame
             {
                 Key = keyPrefix + ":" + group.Key,
-                Title = group.Key,
+                Title = grouping == ChartGrouping.ByTemplate ? TemplateTitle(group.Key, templateCharts) : group.Key,
                 ShowLegend = ChartLegend.ShouldShow(showLegend, encoded.Count),
                 LegendOverflow = ChartLegend.Overflow(encoded.Count, showLegend),
                 XMin = xMin,
@@ -147,8 +152,28 @@ public static class ChartFrames
         return frames;
     }
 
+    /// <summary>Key used for series that are not part of any template chart.</summary>
+    public const string OtherCountersKey = "\u0000other";
+
+    private static int TemplateOrder(IGrouping<string, SeriesSnapshot> group, IReadOnlyList<TemplateChartDefinition>? charts)
+    {
+        if (group.Key == OtherCountersKey)
+            return int.MaxValue;
+        var chart = charts?.FirstOrDefault(c => string.Equals(c.Key, group.Key, StringComparison.OrdinalIgnoreCase));
+        return chart?.Order ?? int.MaxValue - 1;
+    }
+
+    public static string TemplateTitle(string key, IReadOnlyList<TemplateChartDefinition>? charts)
+    {
+        if (key == OtherCountersKey)
+            return "Other counters";
+        var chart = charts?.FirstOrDefault(c => string.Equals(c.Key, key, StringComparison.OrdinalIgnoreCase));
+        return chart?.Title ?? key[(key.IndexOf('/') + 1)..];
+    }
+
     public static string GroupKey(SeriesSnapshot item, ChartGrouping grouping) => grouping switch
     {
+        ChartGrouping.ByTemplate => item.Chart ?? OtherCountersKey,
         ChartGrouping.Combined => "All counters",
         ChartGrouping.ByMachine => item.MachineDisplay,
         _ => item.Path.Category + " · " + item.Path.Counter

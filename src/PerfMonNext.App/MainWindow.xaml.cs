@@ -20,6 +20,8 @@ public partial class MainWindow : Window
 
     private void About_Click(object sender, RoutedEventArgs e) => new AboutWindow { Owner = this }.ShowDialog();
 
+    private void Templates_Click(object sender, RoutedEventArgs e) => new TemplatePickerWindow(_vm) { Owner = this }.ShowDialog();
+
     private void ToggleAddMachine(object sender, RoutedEventArgs e) => _vm.IsAddMachineOpen = !_vm.IsAddMachineOpen;
 
     private async void AddMachine_Click(object sender, RoutedEventArgs e)

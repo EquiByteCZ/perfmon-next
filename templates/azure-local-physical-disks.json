@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "azure-local-physical-disks",
+  "name": "Azure Local – Physical disks",
+  "description": "Latency, IOPS, and queue length of every physical disk on each node, plus the Storage Spaces Direct cache counters (Cluster Storage Hybrid Disks). A slow disk stands out next to the others.",
+  "category": "Azure Local",
+  "charts": [
+    {
+      "title": "Physical disk read latency",
+      "counters": [
+        { "object": "PhysicalDisk", "counter": "Avg. Disk sec/Read", "instance": "*", "unit": "s" }
+      ]
+    },
+    {
+      "title": "Physical disk write latency",
+      "counters": [
+        { "object": "PhysicalDisk", "counter": "Avg. Disk sec/Write", "instance": "*", "unit": "s" }
+      ]
+    },
+    {
+      "title": "Physical disk IOPS",
+      "counters": [
+        { "object": "PhysicalDisk", "counter": "Disk Reads/sec", "instance": "*", "unit": "IOPS" },
+        { "object": "PhysicalDisk", "counter": "Disk Writes/sec", "instance": "*", "unit": "IOPS" }
+      ]
+    },
+    {
+      "title": "Physical disk queue length",
+      "counters": [
+        { "object": "PhysicalDisk", "counter": "Avg. Disk Queue Length", "instance": "*" },
+        { "object": "PhysicalDisk", "counter": "Current Disk Queue Length", "instance": "*" }
+      ]
+    },
+    {
+      "title": "Physical disk throughput",
+      "counters": [
+        { "object": "PhysicalDisk", "counter": "Disk Read Bytes/sec", "instance": "*", "unit": "B/s" },
+        { "object": "PhysicalDisk", "counter": "Disk Write Bytes/sec", "instance": "*", "unit": "B/s" }
+      ]
+    },
+    {
+      "title": "S2D cache hits and misses",
+      "counters": [
+        { "object": "Cluster Storage Hybrid Disks", "counter": "Cache Hit Reads/sec", "instance": "*", "optional": true },
+        { "object": "Cluster Storage Hybrid Disks", "counter": "Cache Miss Reads/sec", "instance": "*", "optional": true }
+      ]
+    },
+    {
+      "title": "S2D cache throughput",
+      "counters": [
+        { "object": "Cluster Storage Hybrid Disks", "counter": "Cache Hit Read Bytes/sec", "instance": "*", "unit": "B/s", "optional": true },
+        { "object": "Cluster Storage Hybrid Disks", "counter": "Cache Miss Read Bytes/sec", "instance": "*", "unit": "B/s", "optional": true },
+        { "object": "Cluster Storage Hybrid Disks", "counter": "Cache Populate Bytes/sec", "instance": "*", "unit": "B/s", "optional": true },
+        { "object": "Cluster Storage Hybrid Disks", "counter": "Cache Write Bytes/sec", "instance": "*", "unit": "B/s", "optional": true }
+      ]
+    }
+  ]
+}

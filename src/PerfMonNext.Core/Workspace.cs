@@ -6,7 +6,9 @@ public enum ChartGrouping
 {
     Combined,
     ByMachine,
-    ByCounter
+    ByCounter,
+    /// <summary>One chart per template chart, in template order, with cluster totals next to the node series.</summary>
+    ByTemplate
 }
 
 public enum CredentialMode
@@ -41,6 +43,8 @@ public sealed class CounterSelection
     public double Scale { get; set; } = 1;
     public bool Enabled { get; set; } = true;
     public string? Color { get; set; }
+    /// <summary>Template chart this selection belongs to (template id + chart title). Null for counters added by hand.</summary>
+    public string? Chart { get; set; }
 }
 
 public sealed class Workspace
@@ -69,9 +73,39 @@ public sealed class Workspace
     public Dictionary<string, bool> Visibility { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     /// <summary>Chart heights the user set by dragging a chart's bottom edge, keyed by chart key. Missing means default.</summary>
     public Dictionary<string, double> ChartHeights { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Charts defined by applied templates, in display order.</summary>
+    public List<TemplateChartDefinition> TemplateCharts { get; set; } = [];
+    /// <summary>Cluster-total series computed from template counters.</summary>
+    public List<TemplateAggregateDefinition> TemplateAggregates { get; set; } = [];
 
     [JsonIgnore]
     public TimeSpan? VisibleWindow => VisibleWindowSeconds <= 0 ? null : TimeSpan.FromSeconds(VisibleWindowSeconds);
+}
+
+public sealed class TemplateChartDefinition
+{
+    public string Key { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string TemplateName { get; set; } = "";
+    public int Order { get; set; }
+}
+
+public sealed class TemplateAggregateDefinition
+{
+    public string MachineId { get; set; } = "";
+    public string Category { get; set; } = "";
+    public string Counter { get; set; } = "";
+    public string Instance { get; set; } = "";
+    public AggregateMode Mode { get; set; } = AggregateMode.Sum;
+    public string? WeightCounter { get; set; }
+    public string? WeightInstance { get; set; }
+    public string Chart { get; set; } = "";
+
+    public bool SameTarget(TemplateAggregateDefinition other) =>
+        string.Equals(MachineId, other.MachineId, StringComparison.Ordinal)
+        && WorkspaceEditor.NameEquals(Category, other.Category)
+        && WorkspaceEditor.NameEquals(Counter, other.Counter)
+        && string.Equals(Instance ?? "", other.Instance ?? "", StringComparison.OrdinalIgnoreCase);
 }
 
 public static class WorkspaceFactory
@@ -80,14 +114,8 @@ public static class WorkspaceFactory
     {
         return new Workspace
         {
-            Name = "Local overview",
-            Machines = [new MachineTarget { Id = "local", Host = ".", DisplayName = "Local" }],
-            Counters =
-            [
-                Selection("*", "Processor", "% Processor Time", "_Total"),
-                Selection("*", "Memory", "Available MBytes", ""),
-                Selection("*", "System", "Processor Queue Length", "")
-            ]
+            // Start empty: no machines and no counters. The user adds machines and picks counters or a template.
+            Name = "Untitled"
         };
     }
 
@@ -163,10 +191,17 @@ public static class WorkspaceSanitizer
             machine.Credential ??= new MachineCredential();
         }
 
-        if (workspace.Machines.Count == 0)
+
+        workspace.TemplateCharts = (workspace.TemplateCharts ?? [])
+            .Where(c => !string.IsNullOrWhiteSpace(c.Key))
+            .ToList();
+        workspace.TemplateAggregates = (workspace.TemplateAggregates ?? [])
+            .Where(a => !string.IsNullOrWhiteSpace(a.MachineId) && !string.IsNullOrWhiteSpace(a.Category) && !string.IsNullOrWhiteSpace(a.Counter))
+            .ToList();
+        foreach (var counter in workspace.Counters)
         {
-            workspace.Machines.Add(new MachineTarget { Id = "local", Host = ".", DisplayName = "Local" });
-            warnings.Add("No machines were listed. Added the local computer.");
+            if (string.IsNullOrWhiteSpace(counter.Chart))
+                counter.Chart = null;
         }
 
         workspace.Counters.RemoveAll(c => string.IsNullOrWhiteSpace(c.Category) || string.IsNullOrWhiteSpace(c.Counter));
@@ -200,6 +235,8 @@ public static class WorkspaceEditor
     {
         var removed = workspace.Counters.Count;
         workspace.Counters.Clear();
+        workspace.TemplateCharts?.Clear();
+        workspace.TemplateAggregates?.Clear();
         workspace.Visibility.Clear();
         workspace.ScaleOverrides.Clear();
         workspace.ColorOverrides.Clear();
@@ -312,6 +349,7 @@ public static class WorkspaceEditor
 
     public static void RemoveMachine(Workspace workspace, string machineId)
     {
+        workspace.TemplateAggregates?.RemoveAll(a => a.MachineId == machineId);
         workspace.Machines.RemoveAll(m => m.Id == machineId);
         workspace.Counters.RemoveAll(c => c.MachineId == machineId);
     }

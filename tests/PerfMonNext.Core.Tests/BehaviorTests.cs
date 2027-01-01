@@ -9,7 +9,7 @@ public sealed class SamplingTests
     [Fact]
     public void One_offline_machine_does_not_drop_the_other()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         workspace.Machines.Add(new MachineTarget { Id = "n2", Host = "node02", DisplayName = "node02" });
         workspace.Counters.Clear();
         workspace.Counters.Add(WorkspaceFactory.Selection("*", "Processor", "% Processor Time", "_Total"));
@@ -31,7 +31,7 @@ public sealed class SamplingTests
     [Fact]
     public void A_throwing_poller_becomes_an_error_result()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         var poller = new ScriptedPoller(_ => throw new InvalidOperationException("registry busy"));
         var reported = new List<MachineReadResult>();
         new SamplingEngine(poller).Collect(workspace, new InlineProgress<MachineReadResult>(reported.Add));

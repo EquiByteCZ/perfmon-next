@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "id": "azure-local-rdma-network",
+  "name": "Azure Local – RDMA / network troubleshooting",
+  "description": "RDMA traffic and connection errors per adapter, SMB Direct connection throughput and stalls, SMB client share latency and SMB Direct share traffic, and network adapter throughput, discards and errors. Vendor-neutral. For NVIDIA/Mellanox adapters, also apply the 'Mellanox / NVIDIA WinOF-2 troubleshooting' template (PFC/pause per priority, ring, congestion control).",
+  "category": "Azure Local",
+  "charts": [
+    {
+      "title": "RDMA throughput",
+      "counters": [
+        {
+          "object": "RDMA Activity",
+          "counter": "RDMA Inbound Bytes/sec",
+          "instance": "*",
+          "unit": "B/s"
+        },
+        {
+          "object": "RDMA Activity",
+          "counter": "RDMA Outbound Bytes/sec",
+          "instance": "*",
+          "unit": "B/s"
+        }
+      ]
+    },
+    {
+      "title": "RDMA frames",
+      "counters": [
+        {
+          "object": "RDMA Activity",
+          "counter": "RDMA Inbound Frames/sec",
+          "instance": "*"
+        },
+        {
+          "object": "RDMA Activity",
+          "counter": "RDMA Outbound Frames/sec",
+          "instance": "*"
+        }
+      ]
+    },
+    {
+      "title": "RDMA connection errors",
+      "counters": [
+        {
+          "object": "RDMA Activity",
+          "counter": "RDMA Failed Connection Attempts",
+          "instance": "*"
+        },
+        {
+          "object": "RDMA Activity",
+          "counter": "RDMA Connection Errors",
+          "instance": "*"
+        },
+        {
+          "object": "RDMA Activity",
+          "counter": "RDMA Completion Queue Errors",
+          "instance": "*"
+        }
+      ]
+    },
+    {
+      "title": "RDMA connections",
+      "counters": [
+        {
+          "object": "RDMA Activity",
+          "counter": "RDMA Active Connections",
+          "instance": "*"
+        },
+        {
+          "object": "RDMA Activity",
+          "counter": "RDMA Accepted Connections",
+          "instance": "*"
+        },
+        {
+          "object": "RDMA Activity",
+          "counter": "RDMA Initiated Connections",
+          "instance": "*"
+        }
+      ]
+    },
+    {
+      "title": "SMB Direct connection throughput",
+      "counters": [
+        {
+          "object": "SMB Direct Connection",
+          "counter": "Bytes Received/sec",
+          "instance": "*",
+          "unit": "B/s"
+        },
+        {
+          "object": "SMB Direct Connection",
+          "counter": "Bytes Sent/sec",
+          "instance": "*",
+          "unit": "B/s"
+        },
+        {
+          "object": "SMB Direct Connection",
+          "counter": "Bytes RDMA Read/sec",
+          "instance": "*",
+          "unit": "B/s"
+        },
+        {
+          "object": "SMB Direct Connection",
+          "counter": "Bytes RDMA Written/sec",
+          "instance": "*",
+          "unit": "B/s"
+        }
+      ]
+    },
+    {
+      "title": "SMB Direct connection stalls",
+      "counters": [
+        {
+          "object": "SMB Direct Connection",
+          "counter": "Stalls (Send Credit)/sec",
+          "instance": "*"
+        },
+        {
+          "object": "SMB Direct Connection",
+          "counter": "Stalls (Send Queue)/sec",
+          "instance": "*"
+        },
+        {
+          "object": "SMB Direct Connection",
+          "counter": "Stalls (RDMA Registrations)/sec",
+          "instance": "*"
+        },
+        {
+          "object": "SMB Direct Connection",
+          "counter": "Stalls (RDMA Read)/sec",
+          "instance": "*"
+        }
+      ]
+    },
+    {
+      "title": "SMB client share latency",
+      "counters": [
+        {
+          "object": "SMB Client Shares",
+          "counter": "Avg. sec/Read",
+          "instance": "*",
+          "unit": "s"
+        },
+        {
+          "object": "SMB Client Shares",
+          "counter": "Avg. sec/Write",
+          "instance": "*",
+          "unit": "s"
+        },
+        {
+          "object": "SMB Client Shares",
+          "counter": "Avg. sec/Data Request",
+          "instance": "*",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "title": "SMB client share SMB Direct traffic",
+      "counters": [
+        {
+          "object": "SMB Client Shares",
+          "counter": "Read Bytes transmitted via SMB Direct/sec",
+          "instance": "*",
+          "unit": "B/s"
+        },
+        {
+          "object": "SMB Client Shares",
+          "counter": "Write Bytes transmitted via SMB Direct/sec",
+          "instance": "*",
+          "unit": "B/s"
+        }
+      ]
+    },
+    {
+      "title": "Network adapter throughput",
+      "counters": [
+        {
+          "object": "Network Adapter",
+          "counter": "Bytes Received/sec",
+          "instance": "*",
+          "unit": "B/s"
+        },
+        {
+          "object": "Network Adapter",
+          "counter": "Bytes Sent/sec",
+          "instance": "*",
+          "unit": "B/s"
+        }
+      ]
+    },
+    {
+      "title": "Network adapter discards and errors",
+      "counters": [
+        {
+          "object": "Network Adapter",
+          "counter": "Packets Received Discarded",
+          "instance": "*"
+        },
+        {
+          "object": "Network Adapter",
+          "counter": "Packets Outbound Discarded",
+          "instance": "*"
+        },
+        {
+          "object": "Network Adapter",
+          "counter": "Packets Received Errors",
+          "instance": "*"
+        },
+        {
+          "object": "Network Adapter",
+          "counter": "Packets Outbound Errors",
+          "instance": "*"
+        }
+      ]
+    }
+  ]
+}

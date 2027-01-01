@@ -8,7 +8,7 @@ The window is dark. The left pane is the machine list and the counter picker. Th
 
 ![Main window with a live chart](screenshots/main-window-live-chart.png)
 
-Along the top you can name the workspace, then **Open**, **Save**, **New**, **Export CSV**, **Import**, and **About** (version, license, and links). The next bar sets the sample interval, **Start** / **Stop**, **Charts** (**By counter**, **By machine**, **Combined**, or **Table only**), the visible time window, **Follow**, **Legend**, **Fit scales**, and **Reset**.
+Along the top you can name the workspace, then **Open**, **Save**, **New**, **Templates**, **Export CSV**, **Import**, and **About** (version, license, and links). The next bar sets the sample interval, **Start** / **Stop**, **Charts** (**By counter**, **By machine**, **By template**, **Combined**, or **Table only**), the visible time window, **Follow**, **Legend**, **Fit scales**, and **Reset**.
 
 Keyboard shortcuts:
 
@@ -16,7 +16,7 @@ Keyboard shortcuts:
 - **Ctrl+S** — save workspace
 - **Ctrl+O** — open workspace
 
-A new session starts with a **Local overview** workspace: this computer (`.`) and `Processor\% Processor Time` (`_Total`), `Memory\Available MBytes`, and `System\Processor Queue Length`. Press **Start** or **F5**. Rate counters show a value on the second interval.
+A new session starts with an empty workspace: no machines and no counters. Click **Add** to add this computer (`.`), a server, or a cluster, then open **Templates** or tick counters on the left, and press **Start** or **F5**. The last workspace you opened or saved is loaded again the next time, and a workspace file can be passed on the command line. Rate counters show a value on the second interval.
 
 **Follow** keeps the time axis on the latest samples. Turn it off, then drag to pan and use the wheel to zoom.
 
@@ -45,6 +45,10 @@ Each series has a display **Scale** factor (default 1). It only changes how the 
 **Legend** shows a compact legend to the right of each chart: up to six entries, each with its last and max value, then "+N more". Uncheck it to hide the legend on every chart; the colors stay visible in the series table.
 
 **Charts → Table only** turns the charts off and gives the whole right pane to the series table. Sampling, statistics, and CSV export keep working. Use it when you watch many counters and only need the numbers. Pick a grouping again to bring the charts back.
+
+## Templates
+
+**Templates** opens the list of monitoring templates, for example Azure Local storage with cluster totals, physical disks, RDMA / network, Hyper-V / CPU, and Mellanox / NVIDIA WinOF-2 troubleshooting. Pick a template, choose **All machines**, a cluster, or one machine under **Apply to**, and press **Apply template**. Counters that a machine does not have are skipped and listed in the summary. The charts switch to **By template**, one chart per template chart. See [templates.md](templates.md) for the template list, cluster totals, and the file format.
 
 ## Series table
 

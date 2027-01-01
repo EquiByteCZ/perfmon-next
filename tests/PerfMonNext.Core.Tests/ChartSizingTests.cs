@@ -24,7 +24,7 @@ public sealed class ChartSizingTests
     [Fact]
     public void Chart_heights_round_trip_through_a_saved_workspace_and_are_sanitized()
     {
-        var workspace = WorkspaceFactory.CreateNew();
+        var workspace = TestWorkspaces.LocalOverview();
         workspace.ChartHeights["Processor\\% Processor Time"] = 480;
         workspace.ChartHeights["tiny"] = 10;
 
@@ -37,7 +37,7 @@ public sealed class ChartSizingTests
     [Fact]
     public void Old_workspace_without_chart_heights_loads_with_none()
     {
-        var node = System.Text.Json.Nodes.JsonNode.Parse(WorkspaceStore.Serialize(WorkspaceFactory.CreateNew()))!.AsObject();
+        var node = System.Text.Json.Nodes.JsonNode.Parse(WorkspaceStore.Serialize(TestWorkspaces.LocalOverview()))!.AsObject();
         var key = node.Select(p => p.Key).Single(k => k.Equals("ChartHeights", StringComparison.OrdinalIgnoreCase));
         node.Remove(key);
         var json = node.ToJsonString();

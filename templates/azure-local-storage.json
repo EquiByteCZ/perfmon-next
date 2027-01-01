@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "azure-local-storage",
+  "name": "Azure Local – Storage (Watch-FleetCluster style)",
+  "description": "Cluster CSVFS reads and writes per second, throughput, and average read/write latency, like Watch-Cluster from VMFleet. Each chart shows the cluster total next to the per-node series.",
+  "category": "Azure Local",
+  "charts": [
+    {
+      "title": "CSVFS IOPS",
+      "counters": [
+        { "object": "Cluster CSVFS", "counter": "Reads/sec", "instance": "_Total", "unit": "IOPS", "aggregate": "sum" },
+        { "object": "Cluster CSVFS", "counter": "Writes/sec", "instance": "_Total", "unit": "IOPS", "aggregate": "sum" }
+      ]
+    },
+    {
+      "title": "CSVFS throughput",
+      "counters": [
+        { "object": "Cluster CSVFS", "counter": "Read Bytes/sec", "instance": "_Total", "unit": "B/s", "aggregate": "sum" },
+        { "object": "Cluster CSVFS", "counter": "Write Bytes/sec", "instance": "_Total", "unit": "B/s", "aggregate": "sum" }
+      ]
+    },
+    {
+      "title": "CSVFS read latency",
+      "counters": [
+        { "object": "Cluster CSVFS", "counter": "Avg. sec/Read", "instance": "_Total", "unit": "s", "aggregate": { "mode": "weightedAverage", "weightCounter": "Reads/sec" } }
+      ]
+    },
+    {
+      "title": "CSVFS write latency",
+      "counters": [
+        { "object": "Cluster CSVFS", "counter": "Avg. sec/Write", "instance": "_Total", "unit": "s", "aggregate": { "mode": "weightedAverage", "weightCounter": "Writes/sec" } }
+      ]
+    },
+    {
+      "title": "CSVFS queue length",
+      "counters": [
+        { "object": "Cluster CSVFS", "counter": "Avg. Read Queue Length", "instance": "_Total", "aggregate": "average" },
+        { "object": "Cluster CSVFS", "counter": "Avg. Write Queue Length", "instance": "_Total", "aggregate": "average" }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 # PerfMon Next Privacy Policy
 
-PerfMon Next is a Windows desktop application published by EquiByte s.r.o. This policy applies to version 0.3.9 and later.
+PerfMon Next is a Windows desktop application published by EquiByte s.r.o. This policy applies to version 0.3.9 and later. The section about templates was added for version 0.4.0.
 
 ## Summary
 
-PerfMon Next runs locally on your PC. It does not include telemetry, analytics, or crash reporting, and it does not send monitoring data, workspaces, or credentials to EquiByte s.r.o. or to any other service. It connects over the network only to the computers and clusters that you choose to monitor. Data is stored on your PC only, in the locations described below.
+PerfMon Next runs locally on your PC. It does not include telemetry, analytics, or crash reporting, and it does not send monitoring data, workspaces, or credentials to EquiByte s.r.o. or to any other service. It connects over the network only to the computers and clusters that you choose to monitor, and to GitHub to download monitoring templates when you open the template list. Data is stored on your PC only, in the locations described below.
 
 ## Local data and storage
 
@@ -18,9 +18,15 @@ When you open or save a workspace, PerfMon Next stores the path of that workspac
 
 The application reads counters from your local computer and from the servers you add. It uses the currently signed-in Windows account unless you provide different credentials for a remote server or cluster. It can test connections to those machines. For failover clusters, it discovers nodes through Windows Management Instrumentation (WMI), with a fallback to the local PowerShell `Get-ClusterNode` command, which runs as the signed-in user. Remote performance counters are read using Windows performance monitoring and related Windows services, such as SMB and Remote Registry. When you use different credentials for a remote server, the application opens a connection to that server's `IPC$` share with those credentials.
 
-These connections go only to the machines you add or query. The application makes no other network connections.
+These connections go only to the machines you add or query. The only other network connection is the template download described below.
 
 Use the application only with computers and clusters that you are authorized to monitor.
+
+## Templates
+
+When you open **Templates**, PerfMon Next downloads the template list and template files from GitHub (`raw.githubusercontent.com`, repository `EquiByteCZ/perfmon-next`, `main` branch). These are plain HTTP GET requests for public JSON files. The application sends no monitoring data, machine names, workspace contents, credentials, or identifiers of its own; like any web request, the request shows your IP address and a generic user agent (`PerfMonNext`) to GitHub, and GitHub handles it under its own privacy statement. Nothing is downloaded until you open the template list.
+
+Downloaded templates are saved in `%LocalAppData%\PerfMonNext\templates` so they can be used when GitHub cannot be reached. They contain only counter names and chart definitions. Template files are treated as data only and are checked before use.
 
 ## Credentials
 
@@ -55,7 +61,7 @@ Workspace and CSV files are not encrypted. If you save them to a shared, synchro
 Saved files remain until you delete or overwrite them; the application does not delete them automatically. To remove all local application data:
 
 1. Close PerfMon Next.
-2. Delete the `%AppData%\PerfMonNext` folder.
+2. Delete the `%AppData%\PerfMonNext` folder and the `%LocalAppData%\PerfMonNext` folder (downloaded templates).
 3. Delete any workspace files, CSV exports, imported originals, and CSV files created from .blg logs that you no longer need.
 4. If you are removing the application, uninstall it with winget or delete its portable application files.
 

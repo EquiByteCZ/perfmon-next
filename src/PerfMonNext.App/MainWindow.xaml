@@ -32,6 +32,8 @@
         <Button Content="Open" Style="{StaticResource QuietButton}" Click="Open_Click"/>
         <Button Content="Save" Style="{StaticResource QuietButton}" Click="Save_Click"/>
         <Button Content="New" Style="{StaticResource QuietButton}" Command="{Binding NewWorkspaceCommand}"/>
+        <Button Content="Templates" Style="{StaticResource QuietButton}" Click="Templates_Click" AutomationProperties.AutomationId="TemplatesButton"
+                ToolTip="Pick a monitoring template, for example Azure Local storage, disks, RDMA, or Hyper-V. Templates are downloaded from GitHub."/>
         <Button Content="Export CSV" Style="{StaticResource QuietButton}" Click="Export_Click"/>
         <Button Content="Import" Style="{StaticResource QuietButton}" Click="Import_Click"/>
         <Button Content="About" Style="{StaticResource QuietButton}" Click="About_Click" ToolTip="Version, license, and who builds PerfMon Next."/>
